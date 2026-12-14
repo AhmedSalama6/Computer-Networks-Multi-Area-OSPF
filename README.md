@@ -8,7 +8,7 @@ The project uses **GNS3** to design and configure a multi-area network using **O
 
 ## Topology
 
-![Completed GNS3 network topology](Topology/full_topology.jpg)
+**Topology screenshot:** The completed GNS3 topology is available in the project materials and should be added to `Topology/` as `full_topology.jpg`.
 
 The assignment requires three areas with three routers in each area. Routers within each area are connected in a triangular arrangement to provide alternative paths for OSPF convergence testing.
 
