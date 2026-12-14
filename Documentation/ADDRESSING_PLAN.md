@@ -1,42 +1,57 @@
 # IP Addressing Plan
 
-This document is a recording template. Fill it from the final, working router configurations; do not infer WAN assignments from the topology screenshot.
+This document separates the addressing requirements in the course handout from the exact interface assignments used in the lab.
 
-## LAN networks
+## 1. LAN addressing requirements
 
-| Router | LAN subnet | Router LAN interface IP | PC IP / gateway |
-|---|---|---|---|
-| R1 | `192.168.1.0/24` | TBD | TBD |
-| R2 | `192.168.2.0/24` | TBD | TBD |
-| R3 | `192.168.3.0/24` | TBD | TBD |
-| R4 | `192.168.4.0/24` | TBD | TBD |
-| R5 | `192.168.5.0/24` | TBD | TBD |
-| R6 | `192.168.6.0/24` | TBD | TBD |
-| R7 | `192.168.7.0/24` | TBD | TBD |
-| R8 | `192.168.8.0/24` | TBD | TBD |
-| R9 | `192.168.9.0/24` | TBD | TBD |
+The handout specifies nine LANs, one per router, using the range `192.168.1.0/24` through `192.168.9.0/24`.
 
-## Router IDs and OSPF areas
+| Router | Required LAN subnet | Router LAN interface IP | VPCS IP | Default gateway |
+|---|---|---|---|---|
+| R1 | `192.168.1.0/24` | To be verified | To be verified | To be verified |
+| R2 | `192.168.2.0/24` | To be verified | To be verified | To be verified |
+| R3 | `192.168.3.0/24` | To be verified | To be verified | To be verified |
+| R4 | `192.168.4.0/24` | To be verified | To be verified | To be verified |
+| R5 | `192.168.5.0/24` | To be verified | To be verified | To be verified |
+| R6 | `192.168.6.0/24` | To be verified | To be verified | To be verified |
+| R7 | `192.168.7.0/24` | To be verified | To be verified | To be verified |
+| R8 | `192.168.8.0/24` | To be verified | To be verified | To be verified |
+| R9 | `192.168.9.0/24` | To be verified | To be verified | To be verified |
 
-| Router | Loopback / router ID | OSPF area |
+## 2. Router IDs and OSPF areas
+
+The handout specifies Loopback-based router IDs from `1.1.1.1` through `9.9.9.9`. The area column below must be confirmed from the actual OSPF configuration.
+
+| Router | Required Loopback / router ID | Configured OSPF area |
 |---|---|---|
-| R1 | `1.1.1.1` | TBD |
-| R2 | `2.2.2.2` | TBD |
-| R3 | `3.3.3.3` | TBD |
-| R4 | `4.4.4.4` | TBD |
-| R5 | `5.5.5.5` | TBD |
-| R6 | `6.6.6.6` | TBD |
-| R7 | `7.7.7.7` | TBD |
-| R8 | `8.8.8.8` | TBD |
-| R9 | `9.9.9.9` | TBD |
+| R1 | `1.1.1.1` | To be verified |
+| R2 | `2.2.2.2` | To be verified |
+| R3 | `3.3.3.3` | To be verified |
+| R4 | `4.4.4.4` | To be verified |
+| R5 | `5.5.5.5` | To be verified |
+| R6 | `6.6.6.6` | To be verified |
+| R7 | `7.7.7.7` | To be verified |
+| R8 | `8.8.8.8` | To be verified |
+| R9 | `9.9.9.9` | To be verified |
 
-## WAN point-to-point links
+## 3. WAN point-to-point links
 
-| Link | Router A / interface / IP | Router B / interface / IP | /30 subnet |
+The handout requires `/30` point-to-point networks between routers and allows the team to choose the subnet numbers.
+
+| Link | Router A / interface / IP | Router B / interface / IP | `/30` network |
 |---|---|---|---|
-| Link 1 | TBD | TBD | TBD |
-| Link 2 | TBD | TBD | TBD |
-| Link 3 | TBD | TBD | TBD |
-| Add rows as needed | | | |
+| WAN 1 | To be verified | To be verified | To be verified |
+| WAN 2 | To be verified | To be verified | To be verified |
+| WAN 3 | To be verified | To be verified | To be verified |
+| WAN 4 | To be verified | To be verified | To be verified |
+| WAN 5 | To be verified | To be verified | To be verified |
+| WAN 6 | To be verified | To be verified | To be verified |
+| WAN 7 | To be verified | To be verified | To be verified |
+| WAN 8 | To be verified | To be verified | To be verified |
+| Add rows for every remaining router-to-router link | | | |
 
-**Important:** The assignment requires `/30` point-to-point WAN networks. Record the actual subnet and interface mapping from the completed configurations.
+## 4. How to complete the table
+
+Use the running configuration and interface status on each router. Record the interface name, IP address, subnet mask, OSPF area, and neighbor at the other end of each WAN link. Check the values against `show ip interface brief`, `show ip protocols`, and `show ip ospf interface brief`.
+
+**Important:** Do not infer interface names, WAN subnet numbers, gateway addresses, or OSPF area membership from the topology screenshot. Replace every 'To be verified' entry with values confirmed from the project.
