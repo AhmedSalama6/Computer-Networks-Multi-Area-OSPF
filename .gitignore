@@ -1,0 +1,13 @@
+# GNS3 temporary and generated files
+*.log
+*.tmp
+*.bak
+*.swp
+*.lock
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep exported project archives only when intentionally added
