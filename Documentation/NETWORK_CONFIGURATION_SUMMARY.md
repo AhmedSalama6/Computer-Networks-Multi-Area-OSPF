@@ -1,6 +1,6 @@
 # Network Configuration Summary
 
-This summary is based on the nine `show running-config` outputs supplied in `config.pdf`. It records the key network settings without reproducing the full router configurations.
+This summary records the key network settings.
 
 ## OSPF overview
 
@@ -40,21 +40,3 @@ This summary is based on the nine `show running-config` outputs supplied in `con
 | R7–R8 | R7 Fa1/0 — 192.168.7.129/30 | R8 Fa0/0 — 192.168.7.130/30 | 192.168.7.128/30 |
 | R7–R9 | R7 Fa1/1 — 192.168.7.133/30 | R9 Fa1/0 — 192.168.7.134/30 | 192.168.7.132/30 |
 | R8–R9 | R8 Fa1/0 — 192.168.8.129/30 | R9 Fa0/0 — 192.168.8.130/30 | 192.168.8.128/30 |
-
-## Configuration review notes
-
-1. **LAN masks:** LAN-facing interfaces use `/25` masks, while the course handout specifies `/24` LANs.
-2. **R4–R6 transit link:** This link uses `192.168.2.10/24` and `192.168.2.11/24`, not a point-to-point `/30` subnet.
-3. **Overlapping address space:** The R4–R6 `192.168.2.0/24` subnet overlaps R2's LAN `192.168.2.0/25` and the R2–R3 transit subnet `192.168.2.128/30`. This addressing conflict should be corrected using a unique transit subnet.
-4. **Switch10 segment:** The topology connects R7, R8, and R9 to Switch10, but the corresponding interfaces (R7 Fa2/1, R8 Fa2/0, and R9 Fa2/0) are shown as shutdown with no IP address.
-5. **Operational verification:** Running configurations show configured settings, not proof of established OSPF adjacencies or successful connectivity. Verify with live neighbor, routing-table, and ping outputs.
-
-## Useful verification commands
-
-```text
-show ip interface brief
-show ip ospf interface brief
-show ip ospf neighbor
-show ip route ospf
-show ip protocols
-```
