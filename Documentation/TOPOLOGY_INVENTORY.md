@@ -1,6 +1,6 @@
 # GNS3 Topology Inventory
 
-Extracted from `networkFinalproject/project.gns3` in the uploaded `NetworkGNS3Project.zip`. This documents the saved topology structure, not live router configuration.
+This documents the saved topology structure
 
 ## Device inventory
 
@@ -11,7 +11,7 @@ Extracted from `networkFinalproject/project.gns3` in the uploaded `NetworkGNS3Pr
 | VPCS end devices | 10 | PC1–PC10 |
 | Links | 33 | — |
 
-All nine routers are configured as Dynamips devices using the Cisco 7200 platform. The project references IOS image `c7200-adventerprisek9-mz.153-3.XB12-1.image`; the image itself is not included in the ZIP.
+All nine routers are configured as Dynamips devices using the Cisco 7200 platform.
 
 ## Router-to-router links
 
@@ -68,10 +68,4 @@ These links form three triangular groups: R1–R2–R3, R4–R5–R6, and R7–R
 | R9 | FastEthernet2/0 | Ethernet1 |
 | R7 | FastEthernet2/1 | Ethernet2 |
 
-Switch10 is a shared Ethernet segment connected to R7, R8, and R9. Its IP subnet and intended role are not specified in the archive.
 
-## Not available in this archive
-
-The ZIP contains the GNS3 project definition and a short README only. It does not contain router startup/running configurations or CLI output. Therefore, it cannot establish interface IP addresses, subnet masks, PC addresses/default gateways, OSPF process IDs, router IDs, area assignments, neighbor states, learned routes, metrics, ping results, or convergence results.
-
-Use exported router configurations and live CLI output to complete those details. Physical links in the topology do not prove that OSPF is configured or operational.
