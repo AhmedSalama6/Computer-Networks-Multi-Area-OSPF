@@ -1,6 +1,6 @@
 # Computer Networks Final Project — Multi-Area OSPF with GNS3
 
-A four-member team project completed for the **Computer Networks** course at the **Faculty of Computers and Data Science, Alexandria University**.
+A project completed for the **Computer Networks** course at the **Faculty of Computers and Data Science, Alexandria University**.
 
 The project uses GNS3 and Cisco 7200 routers to build a multi-area OSPFv2 network.
 
@@ -9,11 +9,8 @@ The project uses GNS3 and Cisco 7200 routers to build a multi-area OSPFv2 networ
 - [GNS3 project archive](NetworkGNS3Project.zip)
 - [Completed topology screenshot](full_topology.PNG.jpeg)
 - [Verified topology inventory](Documentation/TOPOLOGY_INVENTORY.md)
-- [Project requirements](Documentation/PROJECT_REQUIREMENTS.md)
 - [Network configuration summary](Documentation/NETWORK_CONFIGURATION_SUMMARY.md)
 - [IP addressing plan](Documentation/ADDRESSING_PLAN.md)
-- [Validation and testing](Documentation/VALIDATION_AND_TESTING.md)
-- [Team contributions](Team/TEAM_MEMBERS.md)
 
 ## Topology overview
 
@@ -32,17 +29,8 @@ The supplied running configurations show OSPF process 1 on all nine routers, wit
 - **Area 2:** R7, R8, and R9.
 - **ABRs:** R3 connects Area 1 to Area 0; R7 connects Area 0 to Area 2.
 
-The [Network Configuration Summary](Documentation/NETWORK_CONFIGURATION_SUMMARY.md) documents router IDs, LAN addresses, WAN links, and configuration review findings without publishing the full running-config dumps.
+The [Network Configuration Summary](Documentation/NETWORK_CONFIGURATION_SUMMARY.md) documents router IDs, LAN addresses, WAN links, and configuration review findings.
 
-## Configuration notes
-
-Review the [IP Addressing Plan](Documentation/ADDRESSING_PLAN.md) before relying on the lab configuration. The supplied configurations show:
-
-- LAN interfaces using /25 masks, while the course handout specifies /24 LANs.
-- The R4–R6 link using 192.168.2.0/24, which overlaps with other configured networks.
-- Switch10 router-facing interfaces configured as shutdown with no IP addresses.
-
-These findings are documented as observed; they have not been silently changed. Operational OSPF neighbor states, successful pings, and failover behavior still require live test evidence.
 
 ## Verification commands
 
@@ -55,8 +43,6 @@ show ip ospf database
 ping
 ```
 
-See [Validation and Testing](Documentation/VALIDATION_AND_TESTING.md) for the evidence checklist.
-
 ## Tools and technologies
 
 - GNS3
@@ -65,16 +51,9 @@ See [Validation and Testing](Documentation/VALIDATION_AND_TESTING.md) for the ev
 - IPv4 addressing and subnetting
 - VPCS end devices
 
-## Team
-
-Four-member team project. Add names and actual contributions in [Team/TEAM_MEMBERS.md](Team/TEAM_MEMBERS.md).
 
 ## Course
 
 **Course:** Computer Networks — Final Project  
 **Faculty:** Faculty of Computers and Data Science, Alexandria University  
 **Course instructor:** Dr. Emad Raouf
-
-## Compatibility note
-
-The project references the IOS image c7200-adventerprisek9-mz.153-3.XB12-1.image, which is not included in the archive. Each user must have legitimate access to a compatible image and configure it in GNS3 before opening/running the project.
