@@ -1,17 +1,22 @@
-# Router Configurations
+# Router Configuration Summary
 
-The uploaded `NetworkGNS3Project.zip` contains the GNS3 project definition (`project.gns3`) but does not include router startup or running configuration files.
+The repository documents the important settings from the nine router running configurations supplied by the team. The complete CLI dumps are intentionally not reproduced here.
 
-Add sanitized router configurations as `R1.txt` through `R9.txt` when exported from the running lab.
+See [Network Configuration Summary](../Documentation/NETWORK_CONFIGURATION_SUMMARY.md) for:
+- Loopback addresses and OSPF router IDs.
+- OSPF process ID and area membership.
+- LAN interface addresses.
+- Router-to-router interface addressing.
+- Configuration review notes, including an overlapping subnet.
 
-Useful commands to capture on each router:
+The supplied PDF contains the full `show running-config` output for R1–R9, but it is not necessary to publish every default IOS setting. The repository focuses on the network design and the settings needed to understand and reproduce the lab.
+
+Useful verification commands:
 
 ```text
-show running-config
 show ip interface brief
-show ip protocols
+show ip ospf interface brief
 show ip ospf neighbor
-show ip route
+show ip route ospf
+show ip protocols
 ```
-
-Before publishing, remove passwords, enable secrets, private keys, and other credentials. Preserve the actual interface addressing, Loopback settings, OSPF process settings, router IDs, and area assignments.
