@@ -1,10 +1,9 @@
 # IP Addressing Plan
 
-This document records the actual interface addresses from the nine router running configurations supplied in `config.pdf`. It distinguishes configured values from the course handout's requirements.
-
+This document records the interface addresses from the nine router running configurations.
 ## 1. LAN interfaces
 
-The handout specifies LAN networks from `192.168.1.0/24` through `192.168.9.0/24`. In the supplied router configurations, LAN-facing interfaces use `/25` masks.
+LAN networks from `192.168.1.0/24` through `192.168.9.0/24`. In the supplied router configurations, LAN-facing interfaces use `/25` masks.
 
 | Router | LAN interface | Configured address | Configured subnet |
 |---|---|---|---|
@@ -17,8 +16,6 @@ The handout specifies LAN networks from `192.168.1.0/24` through `192.168.9.0/24
 | R7 | FastEthernet2/0 | 192.168.7.1/25 | 192.168.7.0/25 |
 | R8 | FastEthernet1/1 | 192.168.8.1/25 | 192.168.8.0/25 |
 | R9 | FastEthernet1/1 | 192.168.9.1/25 | 192.168.9.0/25 |
-
-VPCS IP addresses and default gateways are not included in the supplied router running configurations.
 
 ## 2. Loopback addresses and OSPF areas
 
@@ -54,19 +51,4 @@ R3 FastEthernet1/1 is explicitly assigned to Area 0. R7 FastEthernet0/0 is expli
 | R7–R9 | R7 Fa1/1 — 192.168.7.133/30 | R9 Fa1/0 — 192.168.7.134/30 | 192.168.7.132/30 |
 | R8–R9 | R8 Fa1/0 — 192.168.8.129/30 | R9 Fa0/0 — 192.168.8.130/30 | 192.168.8.128/30 |
 
-## 4. Important addressing issue
 
-The R4–R6 link is configured with `192.168.2.10/24` and `192.168.2.11/24`. This `192.168.2.0/24` network overlaps with:
-- R2 LAN: `192.168.2.0/25`.
-- R2–R3 transit link: `192.168.2.128/30`.
-
-This overlap should be corrected by assigning the R4–R6 link a unique transit subnet and updating the OSPF advertisement accordingly. The table records the supplied configuration and does not silently alter it.
-
-## 5. Additional shared segment
-
-The GNS3 topology connects R7, R8, and R9 to Switch10. Their corresponding interfaces are shown in the supplied configurations as:
-- R7 FastEthernet2/1 — shutdown, no IP address.
-- R8 FastEthernet2/0 — shutdown, no IP address.
-- R9 FastEthernet2/0 — shutdown, no IP address.
-
-This shared segment is physically drawn in the topology but is not configured for operation.
