@@ -2,50 +2,49 @@
 
 ## Source of requirements
 
-This document is based on the course handout **Practical Project: OSPF Routing Using GNS3 or EVE-NG**. The repository includes the GNS3 project archive and the completed topology screenshot.
+This document summarizes the course handout **Practical Project: OSPF Routing Using GNS3 or EVE-NG** and distinguishes those requirements from facts verified in the uploaded GNS3 project archive.
 
-## Required network topology
+## Requirements from the course handout
 
-The handout requires:
+- At least nine routers.
+- One LAN connected to each router.
+- Three OSPF areas: Area 0 (backbone), Area 1, and Area 2.
+- Three routers in each area.
+- The three routers inside each area should be connected in a triangular form to provide alternate paths.
+- LAN subnets from `192.168.1.0/24` through `192.168.9.0/24`.
+- Point-to-point WAN links using `/30` subnets.
+- Loopback router IDs from `1.1.1.1` through `9.9.9.9`.
 
-1. At least nine routers.
-2. One LAN connected to each router.
-3. Three OSPF areas: Area 0 (the backbone), Area 1, and Area 2.
-4. Three routers in each area.
-5. A triangular connection between the three routers inside each area.
+## Topology verified from the uploaded GNS3 archive
 
-The triangular design is intended to provide alternative paths between routers, allowing OSPF convergence to be examined after a link failure.
+The saved project definition contains:
+- 9 Dynamips Cisco 7200 routers (R1–R9).
+- 10 Ethernet switches (Switch1–Switch10).
+- 10 VPCS devices (PC1–PC10).
+- 33 links.
 
-### Topology evidence
+The direct router connections form these three triangles:
+- R1–R2–R3–R1.
+- R4–R5–R6–R4.
+- R7–R8–R9–R7.
 
-The [topology screenshot](../full_topology.PNG.jpeg) shows the completed GNS3 layout, including router, switch, and VPCS nodes. The [GNS3 project archive](../NetworkGNS3Project.zip) is included in the repository.
+The groups are interconnected by R3–R4 and R5–R7. Switch10 is also connected to R7, R8, and R9 as a shared Ethernet segment. PC10 is connected to Switch9 alongside PC9.
 
-The screenshot alone does not identify the exact OSPF area assigned to each router or the IP address on every interface. Those values must be transcribed from the project configuration or router CLI output.
+See [TOPOLOGY_INVENTORY.md](TOPOLOGY_INVENTORY.md) for the complete interface and switch-port mapping.
 
 ## Required networking concepts
 
-- OSPFv2 configuration.
-- OSPF neighbor relationships.
-- Single-area and multi-area OSPF configuration through ABRs.
-- Routing-table and OSPF-metric analysis.
-- Network connectivity and fault-recovery testing.
-- Router ID assignment through Loopback interfaces.
-- Reachability between all LAN networks.
-
-## Addressing requirements
-
-| Component | Required addressing |
-|---|---|
-| LANs | Nine LANs, one per router |
-| LAN subnet range | `192.168.1.0/24` to `192.168.9.0/24` |
-| WAN links | Point-to-point subnets using `/30` masks |
-| Loopback/router IDs | `1.1.1.1`, `2.2.2.2`, ... `9.9.9.9` |
-
-The handout allows the team to choose its own WAN `/30` subnet numbers. The actual link-to-subnet mapping belongs in [ADDRESSING_PLAN.md](ADDRESSING_PLAN.md) and should be copied from the final router configurations.
+- Configure OSPFv2.
+- Understand and verify OSPF neighbor relationships.
+- Configure single-area and multi-area OSPF using Area Border Routers (ABRs).
+- Analyze routing tables and OSPF metrics.
+- Test network connectivity and fault recovery.
+- Assign OSPF router IDs through Loopback interfaces.
+- Ensure all LAN networks are reachable.
 
 ## Required command evidence
 
-The handout specifically requests the output of:
+The handout asks students to capture and review:
 
 ```text
 show ip ospf neighbor
@@ -56,28 +55,28 @@ show ip ospf database
 ping
 ```
 
-Save representative outputs or screenshots in this repository and explain what each output demonstrates.
-
 ## Link-failure question
 
-The project asks: **In case of link failure, how does OSPF choose the alternative path?**
+**In case of link failure, how does OSPF choose the alternative path?**
 
-To answer this using the implemented lab, record the topology before and after a selected link failure, inspect the updated OSPF routes, and identify the alternate route shown by the routers. Include the actual command output and connectivity test in [VALIDATION_AND_TESTING.md](VALIDATION_AND_TESTING.md).
+Use the redundant links in the router triangles to test OSPF reconvergence. Record the before-and-after routing information and ping results in [VALIDATION_AND_TESTING.md](VALIDATION_AND_TESTING.md).
 
 ## Team and assessment
 
-- Maximum team size: four students.
-- The handout states that all team members may be asked about the project.
-- The stated project evaluation is 10 marks.
+- The handout allows a team of up to four students.
+- All team members may be asked about the project.
+- The handout states that the project evaluation is 10 marks.
 
-## Implementation evidence status
+## Evidence available and remaining
 
-| Evidence | Repository status |
+| Evidence | Status |
 |---|---|
-| GNS3 project archive | Included at repository root |
-| Topology screenshot | Included at repository root |
-| Router configuration exports | Not yet added as separate text files |
-| OSPF command outputs | Not yet documented |
-| Ping and fault-recovery results | Not yet documented |
+| GNS3 project definition | Included in repository |
+| Topology screenshot | Included in repository |
+| Router and switch link inventory | Extracted from project definition |
+| Router startup/running configurations | Not present in uploaded ZIP |
+| Configured IP addresses and OSPF areas | Not verifiable from uploaded ZIP |
+| OSPF command outputs | Not yet provided |
+| Ping and failover results | Not yet provided |
 
-Only mark the remaining evidence complete after collecting it from the running GNS3 project.
+The ZIP contains the project definition and a short README, not router startup configurations. Do not treat the physical topology as proof that OSPF has been configured or tested successfully.
