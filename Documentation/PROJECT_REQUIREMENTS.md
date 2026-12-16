@@ -74,9 +74,9 @@ Use the redundant links in the router triangles to test OSPF reconvergence. Reco
 | GNS3 project definition | Included in repository |
 | Topology screenshot | Included in repository |
 | Router and switch link inventory | Extracted from project definition |
-| Router startup/running configurations | Not present in uploaded ZIP |
-| Configured IP addresses and OSPF areas | Not verifiable from uploaded ZIP |
+| Router running configurations | Supplied separately in config.pdf; key settings summarized in the repository |
+| Configured IP addresses and OSPF areas | Extracted from config.pdf; see addressing summary |
 | OSPF command outputs | Not yet provided |
 | Ping and failover results | Not yet provided |
 
-The ZIP contains the project definition and a short README, not router startup configurations. Do not treat the physical topology as proof that OSPF has been configured or tested successfully.
+The uploaded GNS3 ZIP provides the physical topology definition. The team also supplied the running configurations for R1–R9 in config.pdf. These configurations establish the intended OSPF process, router IDs, area assignments, and interface addressing, but they do not prove that neighbor adjacencies or end-to-end connectivity are operational. See [NETWORK_CONFIGURATION_SUMMARY.md](NETWORK_CONFIGURATION_SUMMARY.md).
